@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src https://static-cdn.jtvnw.net https://cdn.7tv.app https://cdn.frankerfacez.com https://cdn.betterttv.net data:; connect-src wss://irc-ws.chat.twitch.tv https://emotes.adamcy.pl; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Twitch Chat Overlay</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="panel" id="panel">
+      <header class="header">
+        <div class="drag-zone">
+          <span class="grip" aria-hidden="true">⠿</span>
+          <span class="dot" id="dot" title="Статус"></span>
+          <span class="title" id="title">Twitch chat</span>
+        </div>
+        <div class="actions">
+          <span class="ct-badge" id="ctBadge" hidden>клики сквозь</span>
+          <button id="gear" type="button" title="Настройки" aria-label="Настройки">⚙</button>
+          <button id="min" type="button" title="Свернуть" aria-label="Свернуть">–</button>
+          <button id="close" type="button" title="Закрыть" aria-label="Закрыть">✕</button>
+        </div>
+      </header>
+
+      <div class="settings" id="settings" hidden>
+        <label class="field">
+          <span>Канал Twitch</span>
+          <div class="row">
+            <input id="channel" type="text" placeholder="имя_канала" spellcheck="false" autocomplete="off" />
+            <button id="apply" class="primary" type="button">OK</button>
+          </div>
+          <span class="note">Смайлики канала (Twitch, 7TV, BTTV, FFZ) подгружаются сами.</span>
+        </label>
+
+        <label class="field">
+          <span>Прозрачность фона: <b id="opacityVal">55%</b></span>
+          <input id="opacity" type="range" min="0" max="100" step="1" value="55" autocomplete="off" />
+          <span class="note">0% — виден только текст, без фона</span>
+        </label>
+
+        <label class="field">
+          <span>Размер текста: <b id="fontVal">14</b></span>
+          <input id="font" type="range" min="10" max="36" step="1" value="14" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Шрифт</span>
+          <select id="fontFamily"></select>
+          <span class="note">Список разбит на группы: без засечек, с засечками, моноширинные, рукописные.</span>
+        </label>
+
+        <label class="field">
+          <span>Запретные слова</span>
+          <input
+            id="badWords"
+            type="text"
+            placeholder="слово1, слово2"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <span class="note">Сообщения с этими словами станут красными и жирными. Через запятую.</span>
+        </label>
+
+        <label class="field">
+          <span>Названия наград</span>
+          <input
+            id="rewardNames"
+            type="text"
+            placeholder="id=Название, id=Название"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <span class="note">Необязательно. Сообщения за баллы канала получат значок «НАГРАДА» и золотую полосу.</span>
+        </label>
+
+        <label class="check">
+          <input id="boldText" type="checkbox" />
+          <span>Жирный текст</span>
+        </label>
+
+        <label class="check">
+          <input id="showTime" type="checkbox" />
+          <span>Показывать время сообщений</span>
+        </label>
+
+        <label class="check">
+          <input id="hideBots" type="checkbox" />
+          <span>Скрыть сообщения ботов</span>
+        </label>
+
+        <label class="check">
+          <input id="ontop" type="checkbox" checked />
+          <span>Поверх всех окон</span>
+        </label>
+
+        <label class="check">
+          <input id="clickthrough" type="checkbox" />
+          <span>Клики проходят сквозь окно</span>
+        </label>
+
+        <p class="hint">
+          Горячая клавиша <b>Ctrl+Shift+L</b> включает и выключает режим «клики сквозь». Пока он включён, окно не
+          ловит мышь и шапка с ником скрыта, чтобы не мешать в игре.
+        </p>
+
+        <p class="hint">Двигай окно за шапку. Меняй размер за любой край или угол.</p>
+
+        <p class="hint">
+          Иконка приложения в трее (рядом с часами) тоже умеет показывать и скрывать чат, включать «клики сквозь» и открывать
+          настройки.
+        </p>
+      </div>
+
+      <div class="chat">
+        <main class="messages" id="messages"></main>
+        <div class="chat-fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="resize-handle n" data-edge="n"></div>
+      <div class="resize-handle s" data-edge="s"></div>
+      <div class="resize-handle e" data-edge="e"></div>
+      <div class="resize-handle w" data-edge="w"></div>
+      <div class="resize-handle ne" data-edge="ne"></div>
+      <div class="resize-handle nw" data-edge="nw"></div>
+      <div class="resize-handle se" data-edge="se"></div>
+      <div class="resize-handle sw" data-edge="sw"></div>
+    </div>
+
+    <script src="../lib/irc.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

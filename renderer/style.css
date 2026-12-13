@@ -1,0 +1,635 @@
+:root {
+  --panel-alpha: 0.55;
+  --font-size: 14px;
+  --font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  --accent: #9146ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  color: #f2eefb;
+}
+
+/* Demo mode in a normal browser: fake desktop behind the window. */
+body.demo {
+  background: linear-gradient(135deg, #2a2d38 0%, #171922 55%, #101119 100%);
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  background: rgba(16, 13, 22, var(--panel-alpha));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  -webkit-app-region: drag;
+  user-select: none;
+  flex: none;
+}
+
+.drag-zone {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.grip {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7a728a;
+  flex: none;
+}
+
+.dot.connecting {
+  background: #f5b544;
+}
+
+.dot.online {
+  background: #38d47a;
+  box-shadow: 0 0 6px rgba(56, 212, 122, 0.7);
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cfc6e2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-badge {
+  align-self: center;
+  font-size: 9px;
+  line-height: 1;
+  padding: 4px 6px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: rgba(145, 70, 255, 0.3);
+  color: #e3d6ff;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ct-badge[hidden] {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+  flex: none;
+}
+
+.actions button {
+  width: 24px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #b3a9c8;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#close:hover {
+  background: #d33b3b;
+  color: #fff;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px 11px;
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex: none;
+  /* A small window still shows every setting. */
+  max-height: 78%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.settings::-webkit-scrollbar {
+  width: 10px;
+}
+
+.settings::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.settings::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+.settings::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+  background-clip: content-box;
+}
+
+.settings[hidden] {
+  display: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #b8aecf;
+}
+
+.field b {
+  color: #e7e0f5;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 6px;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 13px;
+  outline: none;
+  -webkit-app-region: no-drag;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 6px;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+select:focus {
+  border-color: var(--accent);
+}
+
+select option {
+  background: #1a1622;
+  color: #fff;
+}
+
+/* Range sliders: thin track with a round handle, not a plain white block. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+  box-shadow: 0 0 0 3px rgba(145, 70, 255, 0.22);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  background: #a163ff;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(145, 70, 255, 0.35);
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.primary:hover {
+  background: #a163ff;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #c8bfdb;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--accent);
+  margin: 0;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #8b81a1;
+}
+
+.note {
+  font-size: 10px;
+  color: #8b81a1;
+}
+
+/* Click-through: the header with the nick is not needed in game. */
+.panel.ct-mode .header {
+  display: none;
+}
+
+/* 0% background: only text stays on screen. */
+.panel.no-bg {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.panel.no-bg .header {
+  background: transparent;
+  border-bottom-color: transparent;
+  opacity: 0.35;
+  transition: opacity 0.15s ease;
+}
+
+.panel.no-bg .header:hover {
+  opacity: 1;
+}
+
+.panel.no-bg .message,
+.panel.no-bg .system,
+.panel.no-bg .placeholder,
+.panel.no-bg .time {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+/* Chat area: no scrollbar, the mouse wheel scrolls it. */
+.chat {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 10px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  scrollbar-width: none;
+  /* New messages appear from soft blur at the top edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 34px);
+}
+
+.messages::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Gradual blur over the first lines. */
+.chat-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, transparent 100%);
+}
+
+.message {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  animation: fade 0.16s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Badges look like Twitch chips: STREAMER, MOD, VIP, SUB, BOT. */
+.badge {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.3px;
+  vertical-align: 1px;
+  text-shadow: none;
+  user-select: none;
+}
+
+.badge-broadcaster {
+  background: #e91916;
+  color: #fff;
+}
+
+.badge-mod {
+  background: #00ad03;
+  color: #fff;
+}
+
+.badge-vip {
+  background: #e005b9;
+  color: #fff;
+}
+
+.badge-sub {
+  background: #7b2bd1;
+  color: #fff;
+}
+
+.badge-bot {
+  background: #4b4b58;
+  color: #e6e3ee;
+}
+
+/* Channel points reward: gold chip, like Twitch highlights. */
+.badge-reward {
+  background: #d4a017;
+  color: #1b1408;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bot messages: dimmer nick, like Twitch bots in the chat. */
+.message.bot .name {
+  color: #9b93ad !important;
+}
+
+.message.bot .colon,
+.message.bot {
+  color: #cfc9dc;
+}
+
+/* Channel points highlight message (Twitch shows it on a blue strip). */
+.message.highlighted {
+  margin: 0 -4px;
+  padding: 2px 6px 2px 4px;
+  border-left: 3px solid #4a9bff;
+  border-radius: 3px;
+  background: rgba(74, 155, 255, 0.16);
+}
+
+/* Channel points reward message: gold strip. */
+.message.reward {
+  margin: 0 -4px;
+  padding: 2px 6px 2px 4px;
+  border-left: 3px solid #e8b73a;
+  border-radius: 3px;
+  background: rgba(232, 183, 58, 0.14);
+}
+
+/* Banned word: red and bold so it is easy to see. */
+.message.flagged {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+.message.flagged .name,
+.message.flagged .colon {
+  color: #ff8f8f !important;
+}
+
+.message.flagged mark {
+  background: rgba(255, 59, 59, 0.28);
+  color: #ff3b3b;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Message time: hidden until the setting is on. */
+.time {
+  display: none;
+  margin-right: 5px;
+  font-size: calc(var(--font-size) - 3px);
+  color: rgba(255, 255, 255, 0.42);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.panel.show-time .time {
+  display: inline;
+}
+
+/* Optional thicker text, easier to read over a game. */
+.panel.bold-text .message {
+  font-weight: 600;
+}
+
+.panel.bold-text .message .name,
+.panel.bold-text .message.flagged {
+  font-weight: 700;
+}
+
+/* Hide bot messages without clearing the chat. */
+.panel.hide-bots .message.bot {
+  display: none;
+}
+
+.name {
+  font-weight: 700;
+  color: #c9b8ff;
+}
+
+.colon {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.emote {
+  height: calc(var(--font-size) * 1.9);
+  vertical-align: middle;
+  margin: -5px 1px;
+}
+
+.system {
+  font-size: calc(var(--font-size) - 3px);
+  color: #a195ba;
+  font-style: italic;
+}
+
+.placeholder {
+  margin: 26px 8px;
+  text-align: center;
+  color: #9b90b4;
+  font-size: calc(var(--font-size) - 1px);
+  line-height: 1.55;
+}
+
+/* Invisible edges for resizing, also where the window border has no frame. */
+.resize-handle {
+  position: absolute;
+  z-index: 30;
+  -webkit-app-region: no-drag;
+}
+
+.resize-handle.n {
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.resize-handle.s {
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.resize-handle.e {
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.resize-handle.w {
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.resize-handle.ne {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.resize-handle.nw {
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.resize-handle.se {
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.resize-handle.sw {
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}

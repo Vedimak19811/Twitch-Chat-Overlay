@@ -1,0 +1,33 @@
+{
+  "name": "twitch-chat-overlay",
+  "version": "1.0.0",
+  "description": "Twitch chat overlay for streamers: always on top, resizable, translucent, movable",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/irc.test.js",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.freebuff.twitchchataoverlay",
+    "productName": "Twitch Chat Overlay",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    }
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  }
+}
